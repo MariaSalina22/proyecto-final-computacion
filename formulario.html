@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de captura de clientes y solicitudes de crédito.">
+  <title>Solicitud de cliente | Salina y Asociados</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header><h1>Salina y Asociados</h1><p>Captura de clientes y solicitudes de crédito</p></header>
+  <nav><a href="index.html">Inicio</a></nav>
+  <main>
+    <section>
+      <h2>Nueva solicitud</h2>
+      <form id="solicitud">
+        <fieldset>
+          <legend>Datos del cliente</legend>
+          <label>Nombre o razón social
+            <input name="nombre" required minlength="3" maxlength="80"></label>
+          <label>Cédula o RIF
+            <input name="documento" required pattern="[VEJGvejg]-?[0-9][0-9.\-]{5,11}" placeholder="V-12345678" title="Letra V, E, J o G seguida del número"></label>
+          <label>Correo
+            <input type="email" name="correo" required></label>
+          <label>Teléfono
+            <input type="tel" name="telefono" required pattern="[0-9]{4}-?[0-9]{7}" placeholder="0412-1234567" title="11 dígitos"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Solicitud</legend>
+          <label>Tipo de solicitud
+            <select name="tipo" required>
+              <option value="">Seleccione…</option>
+              <option>Registro de cliente</option>
+              <option>Crédito</option>
+            </select></label>
+          <label>Actividad
+            <select name="actividad" required>
+              <option value="">Seleccione…</option>
+              <option>Comercio</option><option>Servicios</option><option>Construcción</option>
+            </select></label>
+          <label>Ingreso mensual (Bs.)
+            <input type="number" name="ingreso" required min="1" step="0.01"></label>
+          <label>Monto del crédito (Bs.)
+            <input type="number" name="monto" min="1" step="0.01" disabled></label>
+          <label>Plazo
+            <select name="plazo" disabled>
+              <option value="">Seleccione…</option>
+              <option value="6">6 meses</option><option value="12">12 meses</option><option value="24">24 meses</option>
+            </select></label>
+          <label>Observaciones
+            <textarea name="observaciones" rows="3" maxlength="300"></textarea></label>
+          <label><input type="checkbox" required> Autorizo el uso de mis datos para esta solicitud</label>
+        </fieldset>
+        <button type="submit">Guardar solicitud</button>
+        <button type="reset">Limpiar</button>
+        <p id="mensaje" role="status"></p>
+      </form>
+    </section>
+    <hr>
+    <section>
+      <h2>Solicitudes registradas</h2>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Nombre</th><th>Documento</th><th>Tipo</th><th>Monto</th><th>Cuota sin interés</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <button type="button" id="exportar">Exportar a Excel (CSV)</button>
+      <button type="button" id="borrar">Borrar registros</button>
+    </section>
+  </main>
+  <footer><p>Proyecto final de Computación III · Maria Salina · 2026</p></footer>
+  <script src="formulario.js"></script>
+</body>
+</html>
